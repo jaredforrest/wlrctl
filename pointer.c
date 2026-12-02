@@ -1,3 +1,5 @@
+#define _DEFAULT_SOURCE
+#include <unistd.h>
 #include <assert.h>
 #include <linux/input-event-codes.h>
 #include <stdio.h>
@@ -208,6 +210,7 @@ run_pointer(struct wlrctl *state)
 void
 destroy_pointer(struct wlrctl *state)
 {
+	wl_display_roundtrip(state->display); usleep(30000000);
 	struct wlrctl_pointer_command *cmd = state->cmd;
 	zwlr_virtual_pointer_v1_destroy(cmd->device);
 	free(cmd);
